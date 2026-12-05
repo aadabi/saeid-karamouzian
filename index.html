@@ -883,13 +883,6 @@ order.forEach(k=>{
 document.querySelectorAll('.rg').forEach(p=>p.addEventListener('click',()=>show(p.dataset.r)));
 show('lumbar');
 
-/* ---------- gallery: reveal only if photos exist ---------- */
-(function(){
-  const files=['spine','cranial','trauma','endoscopic','pediatric','nerve','or-1','or-2','or-3'];
-  const g=document.getElementById('gallery'),w=document.getElementById('gallery-wrap');
-  files.forEach(f=>{const i=new Image();i.alt='';i.onload=()=>{const fig=document.createElement('figure');fig.appendChild(i);g.appendChild(fig);w.hidden=false};i.src='images/'+f+'.jpg'});
-})();
-
 /* ---------- publications ---------- */
 const pubs=[
   [2025,"Changes in digestive-system inflammation, oxidative stress and histopathology after oral mesenchymal stem cells in rats with traumatic brain injury","BMC Neuroscience",40050727,"tbi"],
