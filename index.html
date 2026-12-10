@@ -73,7 +73,7 @@ nav ul a:hover{color:#fff}
 
 .film{position:relative;aspect-ratio:3/4;max-height:640px;width:100%;max-width:470px;justify-self:end;border-radius:18px;background:#02070c;border:1px solid #1c3347;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 0 80px rgba(80,140,190,.08)}
 .film svg{position:absolute;inset:0;width:100%;height:100%}
-.film .ov{position:absolute;font:500 10.5px/1.5 var(--mono);color:#8fb3cf;letter-spacing:.06em;pointer-events:none}
+.film .ov{text-shadow:0 1px 6px #000,0 0 2px #000;position:absolute;font:500 10.5px/1.5 var(--mono);color:#8fb3cf;letter-spacing:.06em;pointer-events:none}
 .film .tl{top:14px;left:16px}.film .tr{top:14px;right:16px;text-align:right}
 .film .bl{bottom:14px;left:16px}.film .br{bottom:14px;right:16px;text-align:right;color:var(--ti)}
 .scan{position:absolute;left:0;right:0;height:120px;top:-120px;background:linear-gradient(180deg,transparent,rgba(159,217,209,.10) 60%,rgba(159,217,209,.35) 98%,transparent);animation:scan 6s cubic-bezier(.45,0,.55,1) infinite 1s;pointer-events:none}
@@ -297,6 +297,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .disc-dia .dl.sm{font-size:13px}
 .disc-dia .lbl{text-anchor:start}
 .ba-2{grid-template-columns:1fr 1fr}
+.film .hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:30% 62%;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.07) translateY(-1.5%)}}
+.cmp-wrap{display:grid;gap:10px}
+.cmp{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;border:1px solid var(--night-line);background:#0a1824;box-shadow:0 40px 80px -40px rgba(0,0,0,.8);touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cmp .cmp-before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.cmp-bar{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--ti);pointer-events:none}
+.cmp-bar i{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#0a1824;border:2px solid var(--ti);box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.cmp-bar i::before{content:"‹ ›";position:absolute;inset:0;display:grid;place-items:center;color:var(--ti);font:600 15px var(--mono);letter-spacing:2px}
+.cmp-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp-range:focus-visible + *, .cmp:focus-within .cmp-bar i{outline:2px solid #fff;outline-offset:2px}
+.cmp-l,.cmp-r{position:absolute;top:14px;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;pointer-events:none}
+.cmp-l{left:14px}.cmp-r{right:14px}
+@media(prefers-reduced-motion:reduce){.film .hero-art{animation:none}}
 .ba-2 figcaption{flex-wrap:wrap}
 .ba-2 .dia-note{grid-column:1/-1}
 .dia-note{font:500 11px var(--mono);letter-spacing:.05em;color:#6f859a !important;margin:0 !important}
@@ -387,8 +401,8 @@ nav ul a.active{color:#fff;box-shadow:0 2px 0 var(--ti)}
     </div>
 
     <div class="visual">
-    <div class="film" aria-label="Radiograph-style illustration of a spine with lumbar fusion hardware">
-      <svg id="spine" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+    <div class="film" aria-label="Illustration of a lumbar spine with L4–L5 fusion hardware">
+      <img class="hero-art" src="images/illustrations/hero-spine.jpg" alt="" width="825" height="1100" fetchpriority="high">
       <div class="scan"></div>
       <div class="ov tl">KARAMOUZIAN S<br>NEUROSURGERY</div>
       <div class="ov tr">SAG · LAT<br>C1 – S1</div>
@@ -553,33 +567,15 @@ nav ul a.active{color:#fff;box-shadow:0 2px 0 var(--ti)}
         </ul>
         <div class="st-links"><a href="https://www.instagram.com/tv/CAYBTgjA7Vt/" target="_blank" rel="noopener nofollow">Watch the operation on Instagram (graphic content) ↗</a></div>
       </div>
-      <div class="ba ba-2">
-        <figure>
-          <figcaption><span class="pill pre">Before</span> Disc pressing on the nerve</figcaption>
-          <svg class="disc-dia" viewBox="0 0 340 220" role="img" aria-label="Diagram: a herniated lumbar disc bulging backward into the spinal canal and pressing on a nerve root">
-            <rect x="40" y="20" width="140" height="62" rx="14" class="vb"/>
-            <rect x="40" y="138" width="140" height="62" rx="14" class="vb"/>
-            <path d="M44 88h132q10 0 10 10v20q0 10-10 10H44q-10 0-10-10V98q0-10 10-10z" class="disc"/>
-            <path d="M186 96q34 0 34 17t-34 17z" class="hern"/>
-            <rect x="204" y="10" width="58" height="200" rx="10" class="canal"/>
-            <path d="M246 10 C246 70 246 88 244 98 C232 108 230 120 244 132 C246 146 246 170 246 210" class="nerve"/>
-            <text x="110" y="57" class="dl">L4</text><text x="110" y="175" class="dl">L5</text>
-            <text x="272" y="118" class="dl sm lbl">nerve</text>
-          </svg>
-        </figure>
-        <figure>
-          <figcaption><span class="pill post">After</span> Fragment removed, nerve free</figcaption>
-          <svg class="disc-dia" viewBox="0 0 340 220" role="img" aria-label="Diagram: after surgery the herniated disc fragment is gone and the nerve root runs straight and free">
-            <rect x="40" y="20" width="140" height="62" rx="14" class="vb"/>
-            <rect x="40" y="138" width="140" height="62" rx="14" class="vb"/>
-            <path d="M44 88h132q10 0 10 10v20q0 10-10 10H44q-10 0-10-10V98q0-10 10-10z" class="disc"/>
-            <rect x="204" y="10" width="58" height="200" rx="10" class="canal"/>
-            <path d="M246 10 V210" class="nerve ok"/>
-            <text x="110" y="57" class="dl">L4</text><text x="110" y="175" class="dl">L5</text>
-            <text x="272" y="118" class="dl sm lbl">nerve</text>
-          </svg>
-        </figure>
-        <p class="dia-note">Illustration, side view of the lower spine. Not patient imaging.</p>
+      <div class="cmp-wrap">
+        <div class="cmp" style="--pos:50%">
+          <img src="images/illustrations/disc-after.jpg" alt="Illustration after surgery: the disc is contained and the nerve root runs straight and free" width="900" height="900" loading="lazy">
+          <img class="cmp-before" src="images/illustrations/disc-before.jpg" alt="Illustration before surgery: a herniated L4–L5 disc bulges backward and presses on the nerve root" width="900" height="900" loading="lazy">
+          <span class="pill pre cmp-l">Before</span><span class="pill post cmp-r">After</span>
+          <div class="cmp-bar" aria-hidden="true"><i></i></div>
+          <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after surgery">
+        </div>
+        <p class="dia-note">Drag to compare. Illustration (AI-assisted), not patient imaging.</p>
       </div>
     </article>
   </div>
@@ -828,6 +824,7 @@ lb.addEventListener('click',e=>{if(e.target!==li)lb.close()});
 /* ---------- radiograph spine ---------- */
 (function(){
   const svg=document.getElementById('spine'), NS='http://www.w3.org/2000/svg';
+  if(!svg)return;
   const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
   const defs=el('defs',{});
   defs.innerHTML='<radialGradient id="glow" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#9cc3e0" stop-opacity=".22"/><stop offset="1" stop-color="#9cc3e0" stop-opacity="0"/></radialGradient>'+
@@ -1022,6 +1019,19 @@ if(window.hcaptcha)try{hcaptcha.reset()}catch(_){}
 if(j.success){localStorage.setItem('cf_last',Date.now());ok()}else throw 0}
 catch(_){st.textContent='Sorry, the message could not be sent. Please try again later.';st.classList.add('err')}
 b.disabled=false})})();
+</script>
+<script>
+/* ---------- before/after compare slider ---------- */
+document.querySelectorAll('.cmp').forEach(c=>{
+  const r=c.querySelector('.cmp-range'), set=v=>c.style.setProperty('--pos',v+'%');
+  r.addEventListener('input',()=>{c.dataset.used=1;set(r.value)});
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();
+    const t0=performance.now(),D=2600;
+    (function f(t){if(c.dataset.used)return;const k=Math.min((t-t0)/D,1);
+      const v=50+Math.sin(k*Math.PI*2)*-30*(1-k*.2); set(k<1?v:50); r.value=k<1?v:50; if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.6});
+  io.observe(c);
+});
 </script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
 
