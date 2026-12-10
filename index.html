@@ -287,6 +287,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ba-pair img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;background:#000;cursor:zoom-in}
 .cases .st-fig img{cursor:zoom-in}
+.disc-dia{display:block;width:100%;height:auto;background:#081521;border-radius:8px}
+.disc-dia .vb{fill:#1c3550;stroke:#3d5f80;stroke-width:1.5}
+.disc-dia .disc{fill:#2f9e92;opacity:.85}
+.disc-dia .hern{fill:#e07a6a}
+.disc-dia .canal{fill:none;stroke:#2b4862;stroke-dasharray:4 4}
+.disc-dia .nerve{fill:none;stroke:#e8c66f;stroke-width:5;stroke-linecap:round}
+.disc-dia .dl{fill:#9fb2c4;font:500 14px var(--mono);text-anchor:middle}
+.disc-dia .dl.sm{font-size:13px}
+.disc-dia .lbl{text-anchor:start}
+.ba-2{grid-template-columns:1fr 1fr}
+.ba-2 figcaption{flex-wrap:wrap}
+.ba-2 .dia-note{grid-column:1/-1}
+.dia-note{font:500 11px var(--mono);letter-spacing:.05em;color:#6f859a !important;margin:0 !important}
 @media(max-width:860px){.case{grid-template-columns:1fr;gap:28px;padding:44px 0}.case.flip .case-text{order:0}}
 /* ---------- ENHANCEMENTS ---------- */
 .visual{position:relative;justify-self:end;width:100%;max-width:470px}
@@ -527,6 +540,47 @@ nav ul a.active{color:#fff;box-shadow:0 2px 0 var(--ti)}
         <img src="images/cases/kyphoplasty.jpg" alt="Operating room monitor showing fluoroscopy of multiple kyphoplasty needles in the lumbar spine with cement filling the vertebrae" loading="lazy">
         <figcaption><b>Intraoperative fluoroscopy.</b> Trocars placed into several vertebrae from both sides, with cement filling the treated levels.</figcaption>
       </figure>
+    </article>
+    <article class="case">
+      <div class="case-text">
+        <div class="st-tag">Degenerative spine · lumbar disc surgery</div>
+        <h3>Freeing a nerve pinched by a slipped disc</h3>
+        <p>A lumbar disc sits between two vertebrae like a cushion. When its soft core pushes out through a tear, it can press on a nerve root, causing back pain and pain shooting down the leg. When rest, medication and therapy don't help, surgery takes the pressure off.</p>
+        <ul class="st-points">
+          <li>The herniated part of the disc that presses on the nerve is removed.</li>
+          <li>The rest of the disc and the spine's stabilizing structures are kept wherever possible.</li>
+          <li>Leg pain from the compressed nerve often improves soon after surgery.</li>
+        </ul>
+        <div class="st-links"><a href="https://www.instagram.com/tv/CAYBTgjA7Vt/" target="_blank" rel="noopener nofollow">Watch the operation on Instagram (graphic content) ↗</a></div>
+      </div>
+      <div class="ba ba-2">
+        <figure>
+          <figcaption><span class="pill pre">Before</span> Disc pressing on the nerve</figcaption>
+          <svg class="disc-dia" viewBox="0 0 340 220" role="img" aria-label="Diagram: a herniated lumbar disc bulging backward into the spinal canal and pressing on a nerve root">
+            <rect x="40" y="20" width="140" height="62" rx="14" class="vb"/>
+            <rect x="40" y="138" width="140" height="62" rx="14" class="vb"/>
+            <path d="M44 88h132q10 0 10 10v20q0 10-10 10H44q-10 0-10-10V98q0-10 10-10z" class="disc"/>
+            <path d="M186 96q34 0 34 17t-34 17z" class="hern"/>
+            <rect x="204" y="10" width="58" height="200" rx="10" class="canal"/>
+            <path d="M246 10 C246 70 246 88 244 98 C232 108 230 120 244 132 C246 146 246 170 246 210" class="nerve"/>
+            <text x="110" y="57" class="dl">L4</text><text x="110" y="175" class="dl">L5</text>
+            <text x="272" y="118" class="dl sm lbl">nerve</text>
+          </svg>
+        </figure>
+        <figure>
+          <figcaption><span class="pill post">After</span> Fragment removed, nerve free</figcaption>
+          <svg class="disc-dia" viewBox="0 0 340 220" role="img" aria-label="Diagram: after surgery the herniated disc fragment is gone and the nerve root runs straight and free">
+            <rect x="40" y="20" width="140" height="62" rx="14" class="vb"/>
+            <rect x="40" y="138" width="140" height="62" rx="14" class="vb"/>
+            <path d="M44 88h132q10 0 10 10v20q0 10-10 10H44q-10 0-10-10V98q0-10 10-10z" class="disc"/>
+            <rect x="204" y="10" width="58" height="200" rx="10" class="canal"/>
+            <path d="M246 10 V210" class="nerve ok"/>
+            <text x="110" y="57" class="dl">L4</text><text x="110" y="175" class="dl">L5</text>
+            <text x="272" y="118" class="dl sm lbl">nerve</text>
+          </svg>
+        </figure>
+        <p class="dia-note">Illustration, side view of the lower spine. Not patient imaging.</p>
+      </div>
     </article>
   </div>
 </section>
