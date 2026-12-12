@@ -126,6 +126,17 @@ nav ul a:hover{color:#fff}
 @media(prefers-reduced-motion:reduce){.fade{animation:none}}
 @media(max-width:860px){.explorer{grid-template-columns:1fr}.atlas{min-height:340px}.atlas svg{max-width:240px}.detail{padding:26px 22px 30px}}
 
+/* ---------- FUSION VIDEO BAND ---------- */
+.explain{background:#03080d;color:#dbe6ef;padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--night-line)}
+.explain .label{color:var(--ti)}
+.ex-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:28px}
+.ex-head h2{font-size:clamp(34px,4.6vw,58px);color:#fff;margin:12px 0 0}
+.ex-head h2 em{color:var(--ti)}
+.ex-head p{color:#a9bccd;font-size:17px;max-width:54ch;margin:0}
+.ex-video{position:relative;margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--night-line);background:#02070c;box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
+.ex-video video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.ex-toggle{position:absolute;right:14px;bottom:14px;width:38px;height:38px;border-radius:50%;border:1px solid #41607c;background:rgba(2,7,12,.7);color:#dbe6ef;font:600 12px var(--mono);cursor:pointer}
+.ex-toggle:hover,.ex-toggle:focus-visible{border-color:var(--ti);color:var(--ti)}
 /* ---------- GALLERY (shows only when photos exist) ---------- */
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:40px}
 .gallery figure{margin:0;border-radius:14px;overflow:hidden;background:var(--night);aspect-ratio:4/3}
@@ -414,6 +425,19 @@ nav ul a.active{color:#fff;box-shadow:0 2px 0 var(--ti)}
     </div>
   </div>
 </header>
+
+<section class="explain" aria-labelledby="explain-h">
+  <div class="wrap">
+    <div class="ex-head">
+      <div><div class="label">Spinal fusion, explained</div><h2 id="explain-h">How a lumbar fusion <em>holds</em></h2></div>
+      <p>In a lumbar interbody fusion, a PEEK cage restores the height of the disc space and holds bone graft, while pedicle screws and rods keep the segment still so the two vertebrae can grow together.</p>
+    </div>
+    <figure class="ex-video">
+      <video src="images/video/peek-fusion.mp4" poster="images/video/peek-fusion-poster.jpg" width="1600" height="900" muted loop playsinline preload="metadata" aria-label="Animated illustration of a PEEK interbody cage and pedicle screw fixation in the lumbar spine"></video>
+      <button class="ex-toggle" type="button" aria-label="Pause animation">❚❚</button>
+    </figure>
+  </div>
+</section>
 
 <section class="facts" aria-label="Key facts">
   <div class="wrap">
@@ -1032,6 +1056,16 @@ document.querySelectorAll('.cmp').forEach(c=>{
       const v=50+Math.sin(k*Math.PI*2)*-30*(1-k*.2); set(k<1?v:50); r.value=k<1?v:50; if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.6});
   io.observe(c);
 });
+</script>
+<script>
+/* ---------- fusion video: play only when visible ---------- */
+(function(){const v=document.querySelector('.ex-video video'),b=document.querySelector('.ex-toggle');if(!v)return;
+  let user=matchMedia('(prefers-reduced-motion:reduce)').matches?'paused':null;
+  const ui=()=>{b.textContent=v.paused?'▶':'❚❚';b.setAttribute('aria-label',v.paused?'Play animation':'Pause animation')};
+  b.addEventListener('click',()=>{if(v.paused){user=null;v.play()}else{user='paused';v.pause()}});
+  v.addEventListener('play',ui);v.addEventListener('pause',ui);ui();
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on&&!user){v.play().catch(()=>{})}else if(!on){v.pause()}},{threshold:.35}).observe(v);
+})();
 </script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
 
