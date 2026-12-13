@@ -442,7 +442,7 @@ nav ul a.active{color:#fff;box-shadow:0 2px 0 var(--ti)}
 .cf-status{min-height:22px;font-size:15px;color:#9fd9d1}
 .cf-status.err{color:#f0a3a3}
 @media(max-width:560px){.hero h1{font-size:clamp(36px,11.5vw,58px)}.hero .btns a{justify-content:center;width:100%}}
-</style>
+</style><link rel="stylesheet" href="/viewer.css"><script src="/viewer.js" defer></script></head><body>
 
 <div id="progress" aria-hidden="true"></div>
 <nav aria-label="Main">
@@ -462,29 +462,41 @@ nav ul a.active{color:#fff;box-shadow:0 2px 0 var(--ti)}
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div>
-      <div class="mini"><img src="images/headshot.jpg" alt="" width="600" height="600"><span><i></i>Neurosurgery · Research · Teaching</span></div>
-      <div class="label">Neurosurgeon · Associate Professor of Neurosurgery</div>
-      <h1>Saeid <br><em>Karamouzian</em>, MD</h1>
-      <p class="tagline">Complex spine surgery, cranial surgery &amp; neurotrauma</p>
-      <p class="lede">Dr. Saeid Karamouzian is a neurosurgeon at Bahonar Hospital in Kerman, Iran. He has more than 20 years of experience treating spinal disorders, brain tumors and traumatic injuries. He also trains residents at Kerman University of Medical Sciences.</p>
+    <div class="bio">
+      <div class="identity"><img src="images/headshot.jpg" alt="Dr. Saeid Karamouzian" width="86" height="86"><div>Neurosurgeon<br><span>Kerman, Iran</span></div></div>
+      <h1>Saeid <br><em>Karamouzian</em><small>, MD</small></h1>
+      <p class="tagline">Spine surgery, cranial surgery &amp; neurotrauma</p>
+      <p class="lede">Dr. Saeid Karamouzian has more than 20 years of experience at Bahonar Hospital. He trains residents as Associate Professor of Neurosurgery at Kerman University of Medical Sciences.</p>
       <div class="btns">
-        <a class="btn btn-ti" href="#contact">Contact Dr. Karamouzian</a>
-        <a class="btn btn-line" href="/spine-surgery/">Explore spine surgery</a>
+        <a class="btn btn-ti" href="#contact">Contact Dr. Karamouzian →</a>
+        <a class="btn btn-line" href="/spine-surgery/">Spine surgery →</a>
       </div>
     </div>
-
-    <div class="visual">
-    <div class="film" aria-label="Illustration of a lumbar spine with L4–L5 fusion hardware">
-      <img class="hero-art" src="images/illustrations/hero-spine.jpg" alt="" width="825" height="1100" fetchpriority="high">
-      <div class="scan"></div>
-      <div class="ov tl">KARAMOUZIAN S<br>NEUROSURGERY</div>
-      <div class="ov tr">SAG · LAT<br>C1 – S1</div>
-      <div class="ov bl">BAHONAR HOSP<br>KERMAN</div>
-      <div class="ov br">L4–L5<br>INSTRUMENTED FUSION</div>
-    </div>
-    <div class="arch"><img src="images/headshot.jpg" alt="Portrait of Dr. Saeid Karamouzian" width="600" height="600"></div>
-    <div class="name-chip"><i></i>20+ YEARS IN PRACTICE</div>
+    <div class="viewer" aria-label="Interactive spine illustrations" role="region">
+      <div class="views" aria-label="Select an illustration" role="group">
+        <button aria-pressed="true">Lumbar spine</button><button aria-pressed="false">3D cage</button><button aria-pressed="false">Before / after</button>
+      </div>
+      <div class="scene">
+        <div class="anatomy">
+          <img src="images/illustrations/peek.webp" alt="Lumbar spine with a PEEK interbody cage, screws and rod" fetchpriority="high" width="1086" height="1448">
+          <button class="point" style="left:34%;top:60%" aria-label="PEEK cage" aria-pressed="true"></button>
+          <button class="point" style="left:45%;top:49.5%" aria-label="Pedicle screw" aria-pressed="false"></button>
+          <button class="point" style="left:56%;top:56%" aria-label="Connecting rod" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div class="scene" hidden>
+        <video muted loop playsinline preload="none" poster="images/video/cage.jpg" src="images/video/cage.mp4" aria-label="Rotating PEEK interbody cage"></video>
+        <div class="scrub"><button aria-label="Play rotation">▶</button><input aria-label="Rotate cage" type="range" min="0" max="1000" value="0"></div>
+      </div>
+      <div class="scene" hidden><div class="cmp" style="--pos:50%">
+          <img src="images/illustrations/disc-after.jpg" alt="Illustration after surgery: the disc is contained and the nerve root runs straight and free" width="900" height="900" loading="lazy">
+          <img class="cmp-before" src="images/illustrations/disc-before.jpg" alt="Illustration before surgery: a herniated L4–L5 disc bulges backward and presses on the nerve root" width="900" height="900" loading="lazy">
+          <span class="pill pre cmp-l">Before</span><span class="pill post cmp-r">After</span>
+          <div class="cmp-bar" aria-hidden="true"><i></i></div>
+          <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after surgery">
+        </div>
+        </div>
+      <div class="caption" aria-live="polite"><strong>PEEK cage</strong><span>Select a marker to explore the fusion hardware.</span></div>
     </div>
   </div>
 </header>
