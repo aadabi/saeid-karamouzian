@@ -442,43 +442,66 @@ nav ul a.active{color:#fff;box-shadow:0 2px 0 var(--ti)}
 .cf-status{min-height:22px;font-size:15px;color:#9fd9d1}
 .cf-status.err{color:#f0a3a3}
 @media(max-width:560px){.hero h1{font-size:clamp(36px,11.5vw,58px)}.hero .btns a{justify-content:center;width:100%}}
-</style><link rel="stylesheet" href="/viewer.css"><script src="/viewer.js" defer></script></head><body>
+</style><link rel="stylesheet" href="/viewer.css?v=2"><script src="/viewer.js?v=2" defer></script></head><body>
 
 <div id="progress" aria-hidden="true"></div>
 <nav aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="#top">S. Karamouzian, <em>MD</em></a>
-    <ul>
-      <li><a href="#why">Overview</a></li>
-      <li><a href="#surgery">Surgical practice</a></li>
-      <li><a href="#cases">Cases</a></li>
-      <li><a href="#career">Career</a></li>
-      <li><a href="#findings">Findings</a></li>
-      <li><a href="#research">Publications</a></li>
-    </ul>
-    <a class="nav-cta" href="#contact">Contact</a>
-  </div>
+ <div class="wrap">
+  <a class="brand" href="#top"><span>SK</span> Saeid Karamouzian, MD</a>
+  <ul id="links"><li><a href="#why">About</a></li><li><a href="#surgery">Practice</a></li><li><a href="#lumbar-fusion">Spine guide</a></li><li><a href="#cases">Cases</a></li><li><a href="#research">Research</a></li></ul>
+  <a class="nav-cta" href="#contact">Contact <span>↗</span></a>
+  <button id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu">☰</button>
+ </div>
 </nav>
-
 <header class="hero" id="top">
+ <div class="wrap">
+  <div class="intro-copy">
+   <div class="eyebrow">Neurosurgeon &nbsp; / &nbsp; Kerman, Iran</div>
+   <h1>Dr. Saeid <br>Karamouzian</h1>
+   <p class="role-title">Associate Professor of Neurosurgery</p>
+   <p class="summary">Dr. Karamouzian has cared for patients at Bahonar Hospital for over 20 years. His work spans complex spine surgery, brain tumors and traumatic injuries.</p>
+   <div class="actions"><a href="#contact">Send a message <span>↗</span></a><a href="/spine-surgery/">Spine surgery <span>→</span></a></div>
+  </div>
+  <div class="portrait-stage">
+   <div class="orbits" aria-hidden="true"></div>
+   <img class="portrait-photo" src="images/headshot.jpg" alt="Dr. Saeid Karamouzian" width="600" height="600" fetchpriority="high">
+   <button class="film-launch" aria-haspopup="dialog"><span class="play-disc">▶</span><span><small>Watch animation</small>Lumbar fusion</span></button>
+  </div>
+ </div>
+</header>
+<dialog id="cinema" aria-label="Lumbar fusion animation">
+ <div><strong>Lumbar fusion</strong><button aria-label="Close animation">×</button></div>
+ <video src="images/video/peek-fusion.mp4" poster="images/video/peek-fusion-poster.jpg" width="1600" height="900" muted controls playsinline preload="metadata" aria-label="Animated illustration of a PEEK interbody cage and pedicle screw fixation in the lumbar spine"></video>
+</dialog>
+<section class="facts" aria-label="Key facts">
   <div class="wrap">
-    <div class="bio">
-      <div class="identity"><img src="images/headshot.jpg" alt="Dr. Saeid Karamouzian" width="86" height="86"><div>Neurosurgeon<br><span>Kerman, Iran</span></div></div>
-      <h1>Saeid <br><em>Karamouzian</em><small>, MD</small></h1>
-      <p class="tagline">Spine surgery, cranial surgery &amp; neurotrauma</p>
-      <p class="lede">Dr. Saeid Karamouzian has more than 20 years of experience at Bahonar Hospital. He trains residents as Associate Professor of Neurosurgery at Kerman University of Medical Sciences.</p>
-      <div class="btns">
-        <a class="btn btn-ti" href="#contact">Contact Dr. Karamouzian →</a>
-        <a class="btn btn-line" href="/spine-surgery/">Spine surgery →</a>
-      </div>
-    </div>
+    <div class="fact"><b>20<sup>+</sup></b><span>years in practice</span></div>
+    <div class="fact"><b>17</b><span>PubMed publications</span></div>
+    <div class="fact"><b>7</b><span>areas of practice</span></div>
+    <div class="fact"><b>6</b><span>first-author papers</span></div>
+  </div>
+</section>
+
+
+<section id="lumbar-fusion" class="guide">
+ <div class="wrap">
+  <div class="guide-copy">
+   <div class="eyebrow">Interactive guide</div>
+   <h2>Inside the <em>spine</em></h2>
+   <p>Explore the hardware used in a lumbar fusion, turn a 3D implant or compare illustrations of a herniated disc before and after surgery.</p>
+   <div class="choices">
+    <button aria-pressed="true"><small>01</small> Fusion hardware <span>↗</span></button>
+    <button aria-pressed="false"><small>02</small> Rotate the cage <span>↗</span></button>
+    <button aria-pressed="false"><small>03</small> Before and after <span>↗</span></button>
+   </div>
+  </div>
     <div class="viewer" aria-label="Interactive spine illustrations" role="region">
       <div class="views" aria-label="Select an illustration" role="group">
         <button aria-pressed="true">Lumbar spine</button><button aria-pressed="false">3D cage</button><button aria-pressed="false">Before / after</button>
       </div>
       <div class="scene">
         <div class="anatomy">
-          <img src="images/illustrations/peek.webp" alt="Lumbar spine with a PEEK interbody cage, screws and rod" fetchpriority="high" width="1086" height="1448">
+          <img src="images/illustrations/peek.webp" alt="Lumbar spine with a PEEK interbody cage, screws and rod" loading="lazy" width="1086" height="1448">
           <button class="point" style="left:34%;top:60%" aria-label="PEEK cage" aria-pressed="true"></button>
           <button class="point" style="left:45%;top:49.5%" aria-label="Pedicle screw" aria-pressed="false"></button>
           <button class="point" style="left:56%;top:56%" aria-label="Connecting rod" aria-pressed="false"></button>
@@ -498,33 +521,8 @@ nav ul a.active{color:#fff;box-shadow:0 2px 0 var(--ti)}
         </div>
       <div class="caption" aria-live="polite"><strong>PEEK cage</strong><span>Select a marker to explore the fusion hardware.</span></div>
     </div>
-  </div>
-</header>
-
-<section id="lumbar-fusion" class="explain" aria-labelledby="explain-h">
-  <div class="wrap">
-    <div class="ex-head">
-      <div><div class="label">Spinal fusion, explained</div><h2 id="explain-h">How a lumbar fusion <em>holds</em></h2></div>
-      <p>In a lumbar interbody fusion, a PEEK cage restores the height of the disc space and holds bone graft, while pedicle screws and rods keep the segment still so the two vertebrae can grow together.</p>
-    </div>
-    <figure class="ex-video">
-      <video src="images/video/peek-fusion.mp4" poster="images/video/peek-fusion-poster.jpg" width="1600" height="900" muted loop playsinline preload="metadata" aria-label="Animated illustration of a PEEK interbody cage and pedicle screw fixation in the lumbar spine"></video>
-      <button class="ex-toggle" type="button" aria-label="Pause animation">❚❚</button>
-    </figure>
-  </div>
+ </div>
 </section>
-
-<section class="facts" aria-label="Key facts">
-  <div class="wrap">
-    <div class="fact"><b>20<sup>+</sup></b><span>years as an attending neurosurgeon</span></div>
-    <div class="fact"><b>17</b><span>publications indexed on PubMed</span></div>
-    <div class="fact"><b>7</b><span>areas of practice, from brain to peripheral nerve</span></div>
-    <div class="fact"><b>6</b><span>research papers as first author</span></div>
-  </div>
-</section>
-
-<div class="journals" aria-label="Journals he has published in"><div class="lbl">Published in</div><div class="marquee"><span>Spine</span><span>Brain Injury</span><span>BMC Neuroscience</span><span>Clinical Neurology and Neurosurgery</span><span>European Journal of Neurology</span><span>Asian Spine Journal</span><span>International Immunopharmacology</span><span>Cellular and Molecular Neurobiology</span><span>Archives of Iranian Medicine</span><span>Clinical Case Reports</span><span aria-hidden="true">Spine</span><span aria-hidden="true">Brain Injury</span><span aria-hidden="true">BMC Neuroscience</span><span aria-hidden="true">Clinical Neurology and Neurosurgery</span><span aria-hidden="true">European Journal of Neurology</span><span aria-hidden="true">Asian Spine Journal</span><span aria-hidden="true">International Immunopharmacology</span><span aria-hidden="true">Cellular and Molecular Neurobiology</span><span aria-hidden="true">Archives of Iranian Medicine</span><span aria-hidden="true">Clinical Case Reports</span></div></div>
-
 <section class="band" id="why">
   <div class="wrap">
     <div class="sec-head">
@@ -878,6 +876,8 @@ lb.addEventListener('click',e=>{if(e.target!==li)lb.close()});
 })();
 </script>
 
+<div class="journals" aria-label="Journals he has published in"><div class="lbl">Published in</div><div class="marquee"><span>Spine</span><span>Brain Injury</span><span>BMC Neuroscience</span><span>Clinical Neurology and Neurosurgery</span><span>European Journal of Neurology</span><span>Asian Spine Journal</span><span>International Immunopharmacology</span><span>Cellular and Molecular Neurobiology</span><span>Archives of Iranian Medicine</span><span>Clinical Case Reports</span><span aria-hidden="true">Spine</span><span aria-hidden="true">Brain Injury</span><span aria-hidden="true">BMC Neuroscience</span><span aria-hidden="true">Clinical Neurology and Neurosurgery</span><span aria-hidden="true">European Journal of Neurology</span><span aria-hidden="true">Asian Spine Journal</span><span aria-hidden="true">International Immunopharmacology</span><span aria-hidden="true">Cellular and Molecular Neurobiology</span><span aria-hidden="true">Archives of Iranian Medicine</span><span aria-hidden="true">Clinical Case Reports</span></div></div>
+
 <section class="band" id="research">
   <div class="wrap">
     <div class="rs-top">
@@ -889,7 +889,10 @@ lb.addEventListener('click',e=>{if(e.target!==li)lb.close()});
         <div class="cap">PubMed-indexed papers per year</div>
       </div>
     </div>
+    <label for="paper-query" class="label">Find a publication</label>
+    <input type="search" id="paper-query" placeholder="Search by title, journal or year">
     <div class="filters" id="filters"></div>
+    <p id="paper-result" role="status"></p>
     <div class="plist2" id="pubs"></div>
   </div>
 </section>
@@ -1055,11 +1058,22 @@ const pubs=[
 ];
 const cats={all:'All',sci:'Spinal cord injury',tbi:'Brain injury',spine:'Degenerative spine',onc:'Neuro-oncology',nerve:'Peripheral nerve'};
 const list=document.getElementById('pubs'),fl=document.getElementById('filters'),bars=document.getElementById('bars');
+const query=document.getElementById('paper-query');
+let category='all';
+query.oninput=()=>render(category);
 function render(c){
+  category=c;
+  const words=query.value.toLowerCase().trim().split(/\s+/);
+  const matches=pubs.filter(p=>words.every(word=>p.slice(0,3).join(' ').toLowerCase().includes(word)));
+  const filtered=matches.filter(p=>c==='all'||p[4]===c);
+  document.getElementById('paper-result').textContent=filtered.length
+    ? filtered.length+' of '+pubs.length+' publications'
+    : 'No matching publications. Try another search or select All.';
+  fl.querySelectorAll('button').forEach(b=>b.querySelector('span').textContent=matches.filter(p=>b.dataset.c==='all'||p[4]===b.dataset.c).length);
   fl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
-  list.innerHTML=pubs.filter(p=>c==='all'||p[4]===c).map(([y,t,j,id])=>
+  list.innerHTML=filtered.map(([y,t,j,id])=>
     `<div class="pub"><div class="y">${y}</div><div><div class="t">${t}</div><div class="j"><i>${j}</i></div></div><a href="https://pubmed.ncbi.nlm.nih.gov/${id}/" target="_blank" rel="noopener">PUBMED ↗</a></div>`).join('');
-  const counts={};pubs.filter(p=>c==='all'||p[4]===c).forEach(p=>counts[p[0]]=(counts[p[0]]||0)+1);
+  const counts={};filtered.forEach(p=>counts[p[0]]=(counts[p[0]]||0)+1);
   bars.innerHTML='';for(let y=2006;y<=2025;y++){const n=counts[y]||0,d=document.createElement('div');d.style.height=(n/3*100)+'%';if(!n)d.className='zero';d.title=`${y}: ${n} paper${n===1?'':'s'}`;bars.appendChild(d)}
 }
 Object.entries(cats).forEach(([k,v])=>{
@@ -1132,16 +1146,6 @@ document.querySelectorAll('.cmp').forEach(c=>{
   io.observe(c);
 });
 </script>
-<script>
-/* ---------- fusion video: play only when visible ---------- */
-(function(){const v=document.querySelector('.ex-video video'),b=document.querySelector('.ex-toggle');if(!v)return;
-  let user=matchMedia('(prefers-reduced-motion:reduce)').matches?'paused':null;
-  const ui=()=>{b.textContent=v.paused?'▶':'❚❚';b.setAttribute('aria-label',v.paused?'Play animation':'Pause animation')};
-  b.addEventListener('click',()=>{if(v.paused){user=null;v.play()}else{user='paused';v.pause()}});
-  v.addEventListener('play',ui);v.addEventListener('pause',ui);ui();
-  if('IntersectionObserver' in window)new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on&&!user){v.play().catch(()=>{})}else if(!on){v.pause()}},{threshold:.35}).observe(v);
-})();
-</script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
 
-</html>
+</body></html>
